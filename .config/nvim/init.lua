@@ -333,6 +333,8 @@ require("lazy").setup({
       })
       vim.lsp.config("lua_ls", {
         capabilities = capabilities("lua_ls"),
+        root_markers = { ".luarc.json", ".luarc.jsonc", ".luacheckrc", ".stylua.toml", "stylua.toml", "selene.toml", "selene.yml" },
+        workspace_required = true,
       })
       vim.lsp.config("denols", {
         capabilities = capabilities("denols"),
@@ -438,13 +440,9 @@ require("lazy").setup({
     "stevearc/dressing.nvim",
     opts = {},
   },
-  { -- Theme
-    "catppuccin/nvim",
-    lazy = false,
-    config = function()
-      vim.cmd.colorscheme "catppuccin"
-    end
-  },
+  -- Theme (catppuccin default, extra themes on omarchy via lua/omarchy-themes.lua)
+  { "catppuccin/nvim", name = "catppuccin", priority = 1000 },
+  unpack(require("omarchy-themes")),
   { -- Open files on GitHub in browser
     "almo7aya/openingh.nvim",
     keys = {
@@ -487,6 +485,17 @@ require("lazy").setup({
 }, {
   dev = { path = "~/github/manzt" },
 })
+
+-- Apply theme: read from omarchy if available, otherwise catppuccin
+local theme_name_file = vim.fn.expand("~/.config/omarchy/current/theme.name")
+if vim.fn.filereadable(theme_name_file) == 1 then
+  local name = vim.fn.readfile(theme_name_file)[1]
+  if name and name ~= "" then
+    pcall(vim.cmd.colorscheme, name)
+  end
+else
+  vim.cmd.colorscheme("catppuccin")
+end
 
 -- Work around to get Deno virtual LSP locations working
 -- https://github.com/neovim/neovim/issues/30908#issuecomment-2583300661
