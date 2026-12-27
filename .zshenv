@@ -9,8 +9,7 @@
 
 . "$HOME/.deno/bin"
 . "$HOME/.cargo/env"
-. "$HOME/.local/bin/env"
-. "$HOME/.local/share/bob/env/env.sh"
 
 # Vite+ bin (https://viteplus.dev)
-. "$HOME/.vite-plus/env"
+. "/Users/manzt/.config/vite-plus/env"
+. "/Users/manzt/Library/Application Support/bob/env/env.sh"

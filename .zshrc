@@ -157,11 +157,11 @@ alias n='nvim -c "lua require(\"telescope\").load_extension(\"oldfiles\")" -c "T
 if [[ "$(uname)" == "Darwin" ]]; then
   eval "$(/opt/homebrew/bin/brew shellenv)"
 fi
-eval "$(fnm env --use-on-cd)"
 eval "$(gh completion --shell zsh)"
 eval "$(starship init zsh)"
 eval "$(zoxide init zsh)"
-eval "$(atuin init zsh --disable-up-arrow)"
+. "$HOME/.atuin/bin/env"
+eval "$(atuin init zsh)"
 
 # deno
 export PATH="$HOME/.deno/bin:$PATH"
@@ -207,19 +207,12 @@ alias mokill="pkill -f marimo"
 alias hide-desktop="defaults write com.apple.finder CreateDesktop -bool false && killall Finder"
 alias show-desktop="defaults write com.apple.finder CreateDesktop -bool true && killall Finder"
 
-# bun
-[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
-export BUN_INSTALL="$HOME/.bun"
-export PATH="$BUN_INSTALL/bin:$PATH"
-
-# claude
-export PATH="$HOME/.claude/local:$PATH"
-
 # jj completions
 source <(COMPLETE=zsh jj)
 
 export PATH="/Users/tmanz/.pixi/bin:$PATH"
 
-# Added by GitButler installer
-export PATH="/Users/manzt/.local/bin:$PATH"
-eval "$(but completions zsh)"
+# Vite+ bin (https://viteplus.dev)
+. "/Users/manzt/.config/vite-plus/env"
+
+. "/Users/manzt/.deno/env"
