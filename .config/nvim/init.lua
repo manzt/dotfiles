@@ -250,7 +250,6 @@ require("lazy").setup({
   },
   {
     "saghen/blink.cmp",
-    dependencies = "rafamadriz/friendly-snippets",
     version = "*",
     -- Keep buffer completions visible alongside LSP results.
     opts = { sources = { providers = { lsp = { fallbacks = {} } } } },
