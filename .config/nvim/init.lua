@@ -258,12 +258,6 @@ require("lazy").setup({
     opts = {},
   },
   {
-    "rbong/vim-flog",
-    cmd = { "Flog", "Flogsplit", "Floggit" },
-    dependencies = { "tpope/vim-fugitive" },
-    keys = { { "<leader>l", ":Flog<CR>" } }
-  },
-  {
     "stevearc/oil.nvim",
     event = { "VimEnter */*,.*", "BufNew */*,.*" },
     opts = {},
