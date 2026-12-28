@@ -3,6 +3,9 @@
 # User configuration sourced by all invocations of the shell
 #
 
+# Ubuntu runs compinit in /etc/zsh/zshrc before Zim loads its modules.
+[[ $OSTYPE == linux* ]] && skip_global_compinit=1
+
 # Define Zim location
 : ${ZIM_HOME=${ZDOTDIR:-${HOME}}/.zim}
 # }}} End configuration added by Zim install

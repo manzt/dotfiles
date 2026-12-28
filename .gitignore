@@ -30,6 +30,8 @@
 /.config/1Password
 
 /.config/jj/repos/
+/.config/rex/ssh_config
+/.config/vite-plus/
 
 !/.claude/
 /.claude/*
