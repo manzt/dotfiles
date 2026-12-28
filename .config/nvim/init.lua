@@ -131,34 +131,6 @@ local function setup_lsp()
     virtual_text = { source = "if_many", spacing = 2 },
   })
 
-  vim.lsp.config("rust_analyzer", {
-    settings = {
-      ["rust-analyzer"] = {
-        checkOnSave = true,
-        files = { excludeDirs = { ".venv", "node_modules" } },
-      }
-    }
-  })
-  vim.lsp.config("basedpyright", {
-    settings = {
-      basedpyright = {
-        typeCheckingMode = "standard",
-      },
-      python = {
-        venvPath = ".venv",
-        pythonPath = ".venv/bin/python",
-      }
-    },
-  })
-  vim.lsp.config("oxlint", {
-    settings = {
-      typeAware = true,
-    },
-  })
-  vim.lsp.config("tombi", {
-    cmd = { "uvx", "tombi", "lsp" },
-  })
-  vim.lsp.enable("tombi")
   require("mason-lspconfig").setup()
 end
 
