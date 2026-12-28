@@ -301,7 +301,6 @@ require("lazy").setup({
     "manzt/gfm.nvim",
     build = "cargo build --release",
   },
-  "github/copilot.vim",
 }, {
   dev = { path = "~/github/manzt" },
 })
