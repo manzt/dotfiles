@@ -28,6 +28,9 @@ opt.tabstop = 4
 opt.shiftwidth = 4
 opt.wrap = false
 
+-- Neovim ships Catppuccin (Mocha for dark backgrounds, Latte for light).
+vim.cmd.colorscheme("catppuccin")
+
 -- Global keymaps
 local map = vim.keymap.set
 map("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open diagnostic location list" })
@@ -38,6 +41,26 @@ map({ "n", "v" }, "<leader>y", '"*y')
 map("n", "<leader>cfp", function()
   vim.fn.setreg("+", vim.fn.expand("%:p"))
 end, { desc = "Copy current file path" })
+
+-- Link to the checked-out commit, even when the file is outside Neovim's cwd.
+local function browse_github(selection)
+  local file = vim.fn.expand("%:t")
+  if selection then
+    local a, b = vim.fn.line("v"), vim.fn.line(".")
+    file = ("%s:%d-%d"):format(file, math.min(a, b), math.max(a, b))
+  end
+  vim.system({ "gh", "browse", "-c", "--", file }, { cwd = vim.fn.expand("%:p:h") }, function(result)
+    if result.code ~= 0 then
+      vim.schedule(function()
+        vim.notify(vim.trim(result.stderr), vim.log.levels.ERROR)
+      end)
+    end
+  end)
+end
+map("n", "<leader>gh", browse_github, { desc = "Open file on GitHub" })
+map("x", "<leader>gh", function()
+  browse_github(true)
+end, { desc = "Open selected lines on GitHub" })
 
 -- Restore the last cursor position if the line still exists.
 vim.api.nvim_create_autocmd("BufReadPost", {
@@ -224,8 +247,7 @@ require("lazy").setup({
   {
     "folke/lazydev.nvim",
     ft = "lua",
-    -- Load libuv types only when the file mentions vim.uv.
-    opts = { library = { { path = "${3rd}/luv/library", words = { "vim%.uv" } } } },
+    opts = {},
   },
   {
     "neovim/nvim-lspconfig",
@@ -250,20 +272,6 @@ require("lazy").setup({
       { "nvim-treesitter/nvim-treesitter-context", opts = { max_lines = 1 } },
     },
     config = setup_treesitter,
-  },
-  {
-    "catppuccin/nvim",
-    config = function()
-      vim.cmd.colorscheme("catppuccin")
-    end,
-  },
-  {
-    -- Open the current file or selected lines on GitHub.
-    "almo7aya/openingh.nvim",
-    keys = {
-      { "<leader>gh", ":OpenInGHFile <CR>", mode = "n" },
-      { "<leader>gh", ":OpenInGHFileLines <CR>", mode = "v" },
-    },
   },
   {
     -- Check and update dependencies in Cargo.toml.
