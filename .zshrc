@@ -178,9 +178,6 @@ export JUV_PAGER=bat
 # higlass
 export HIGLASS_MOCKS_DIR="$HOME/github/higlass/higlass-test-mocks/"
 
-# opam
-[[ ! -r "$HOME/.opam/opam-init/init.zsh" ]] || source "$HOME/.opam/opam-init/init.zsh" > /dev/null 2> /dev/null
-
 alias mokill="pkill -f marimo"
 alias hide-desktop="defaults write com.apple.finder CreateDesktop -bool false && killall Finder"
 alias show-desktop="defaults write com.apple.finder CreateDesktop -bool true && killall Finder"
