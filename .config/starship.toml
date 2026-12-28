@@ -1,3 +1,14 @@
+format = "${custom.wsl}$directory$jj_change$jj_status$all"
+
+[git_branch]
+disabled = true
+
+[git_commit]
+disabled = true
+
+[git_state]
+disabled = true
+
 [git_status]
 disabled = true
 
@@ -12,3 +23,9 @@ disabled = true
 
 [nodejs]
 detect_extensions =[]
+
+[custom.wsl]
+when = "grep -qi microsoft /proc/sys/kernel/osrelease 2>/dev/null"
+format = '[ubuntu \(wsl\)]($style) '
+style = "fg:245"
+shell = ["sh"]
