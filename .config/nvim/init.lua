@@ -164,8 +164,10 @@ local function setup_lsp()
     virtual_text = { source = "if_many", spacing = 2 },
   })
 
-  -- Install servers manually with :Mason; mason-lspconfig enables them automatically.
-  require("mason-lspconfig").setup()
+  require("mason-lspconfig").setup({
+    automatic_enable = { exclude = { "ts_ls", "oxlint", "oxfmt" } },
+  })
+  require("viteplus")
 end
 
 -- Telescope can open deno: URIs without going through denols' definition handler.
