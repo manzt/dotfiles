@@ -54,11 +54,9 @@ local function setup_telescope()
   local telescope = require("telescope")
   local dropdown = require("telescope.themes").get_dropdown
   telescope.setup({
-    extensions = { ["ui-select"] = dropdown() },
+    pickers = { ui_select = dropdown() },
   })
-  -- The native sorter is optional on machines without make.
-  pcall(telescope.load_extension, "fzf")
-  telescope.load_extension("ui-select")
+  vim.ui.select = telescope.ui_select
 
   local builtin = require("telescope.builtin")
   -- $HOME is the dotfiles repo, not a project root.
@@ -219,18 +217,8 @@ require("lazy").setup({
   "nvim-tree/nvim-web-devicons",
   {
     "nvim-telescope/telescope.nvim",
+    branch = "next",
     event = "VimEnter",
-    dependencies = {
-      "nvim-lua/plenary.nvim",
-      "nvim-telescope/telescope-ui-select.nvim",
-      {
-        "nvim-telescope/telescope-fzf-native.nvim",
-        build = "make",
-        cond = function()
-          return vim.fn.executable("make") == 1
-        end,
-      },
-    },
     config = setup_telescope,
   },
   {
@@ -262,12 +250,6 @@ require("lazy").setup({
       { "nvim-treesitter/nvim-treesitter-context", opts = { max_lines = 1 } },
     },
     config = setup_treesitter,
-  },
-  {
-    "folke/todo-comments.nvim",
-    event = "VimEnter",
-    dependencies = { "nvim-lua/plenary.nvim" },
-    opts = { signs = false },
   },
   {
     "catppuccin/nvim",
