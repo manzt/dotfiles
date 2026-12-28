@@ -151,20 +151,18 @@ alias ll="ls -l"
 alias l="ll -a"
 alias tree="ls --tree"
 alias vim=nvim
-alias path='echo -e "${PATH//:/\\n}"'
+alias path='print -rl -- $path'
 alias n='nvim -c "lua require(\"telescope\").load_extension(\"oldfiles\")" -c "Telescope oldfiles"'
 
-if [[ "$(uname)" == "Darwin" ]]; then
-  eval "$(/opt/homebrew/bin/brew shellenv)"
-fi
+# Put user tools ahead of Homebrew and load Vite+ after compinit.
+[[ -x /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv)"
+path=($_user_bins $path)
+[[ -r $_vite_plus_env ]] && source "$_vite_plus_env"
+
 eval "$(gh completion --shell zsh)"
 eval "$(starship init zsh)"
 eval "$(zoxide init zsh)"
-. "$HOME/.atuin/bin/env"
 eval "$(atuin init zsh)"
-
-# deno
-export PATH="$HOME/.deno/bin:$PATH"
 
 export HOMEBREW_NO_AUTO_UPDATE=1
 
@@ -180,39 +178,9 @@ export JUV_PAGER=bat
 # higlass
 export HIGLASS_MOCKS_DIR="$HOME/github/higlass/higlass-test-mocks/"
 
-# pnpm
-export PNPM_HOME='/Users/manzt/Library/pnpm'
-case ":$PATH:" in
-  ":$PNPM_HOME/bin:"*) ;;
-  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
-esac
-# pnpm end
-
-# BEGIN opam configuration
-# This is useful if you're using opam as it adds:
-#   - the correct directories to the PATH
-#   - auto-completion for the opam binary
-# This section can be safely removed at any time if needed.
-[[ ! -r "$HOME/.opam/opam-init/init.zsh" ]] || source "$HOME/.opam/opam-init/init.zsh" > /dev/null 2> /dev/null
-# END opam configuration
-
-# >>> juliaup initialize >>>
-# !! Contents within this block are managed by juliaup !!
-export PATH="$HOME/.juliaup/bin:$PATH"
-# <<< juliaup initialize <<<
-
-export PATH="$HOME/.pixi/bin:$PATH"
-
 alias mokill="pkill -f marimo"
 alias hide-desktop="defaults write com.apple.finder CreateDesktop -bool false && killall Finder"
 alias show-desktop="defaults write com.apple.finder CreateDesktop -bool true && killall Finder"
 
 # jj completions
 source <(COMPLETE=zsh jj)
-
-export PATH="/Users/tmanz/.pixi/bin:$PATH"
-
-# Vite+ bin (https://viteplus.dev)
-. "/Users/manzt/.config/vite-plus/env"
-
-. "/Users/manzt/.deno/env"
