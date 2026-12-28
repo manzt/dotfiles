@@ -7,13 +7,11 @@
   "lazydev.nvim": { "branch": "main", "commit": "0583847fc59842925555f133113fe920dbce07c8" },
   "mason-lspconfig.nvim": { "branch": "main", "commit": "761d376b5fbe6b21f659432ffadc1205c660176c" },
   "mason.nvim": { "branch": "main", "commit": "2a6940af80375532e5e9e7c1f2fc6319a1b7a69d" },
-  "nvim": { "branch": "main", "commit": "0fc09c2756ba025daca0ade5134665cadd78c5c9" },
   "nvim-lspconfig": { "branch": "master", "commit": "ce85f5b006762e285f6ec566939dedd922df16cc" },
   "nvim-treesitter": { "branch": "main", "commit": "8ba77e79d8d734ac2184bfee0aaff397d3eb7f49" },
   "nvim-treesitter-context": { "branch": "master", "commit": "31ec3ecf0e9b3b62d6e725e4aeba5c4d19699800" },
   "nvim-web-devicons": { "branch": "master", "commit": "a4ae0b8c865d28e45eb364168ec0548cc54ab82b" },
   "oil.nvim": { "branch": "master", "commit": "4111fbea7a68b1f64527f3e531f78be895b286ee" },
-  "openingh.nvim": { "branch": "main", "commit": "7cc8c897cb6b34d8ed28e99d95baccef609ed251" },
   "telescope.nvim": { "branch": "next", "commit": "d6f3908796fa4d1132a94d75198321288a6d621b" },
   "vim-sleuth": { "branch": "master", "commit": "be69bff86754b1aa5adcbb527d7fcd1635a84080" },
   "vim-surround": { "branch": "master", "commit": "3d188ed2113431cf8dac77be61b842acb64433d9" }
