@@ -1,4 +1,11 @@
 local function bin(root, name)
+  if name == "tsrs" then
+    -- pnpm exposes Vite+'s dependencies beside the package, not at the workspace root.
+    local bundled = vim.fs.joinpath(root, "node_modules/vite-plus/node_modules/.bin/tsrs")
+    if vim.fn.executable(bundled) == 1 then
+      return bundled
+    end
+  end
   return vim.fs.joinpath(root, "node_modules", ".bin", name)
 end
 
