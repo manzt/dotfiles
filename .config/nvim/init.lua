@@ -1,7 +1,10 @@
+-- Set leaders before plugins register their mappings.
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
+-- Highlight TypeScript fences in Deno hover docs.
 vim.g.markdown_fenced_languages = { "ts=typescript" }
 
+-- Editor options
 local opt = vim.opt
 opt.number = true
 opt.relativenumber = true
@@ -9,6 +12,7 @@ opt.mouse = "a"
 opt.showmode = false
 opt.breakindent = true
 opt.undofile = true
+-- Search case-insensitively unless the pattern contains uppercase letters.
 opt.ignorecase = true
 opt.smartcase = true
 opt.signcolumn = "yes"
@@ -18,14 +22,17 @@ opt.list = true
 opt.listchars = { tab = "→ ", trail = "·", nbsp = "␣" }
 opt.inccommand = "split"
 opt.scrolloff = 10
+-- Replace every match on a line by default; :s/foo/bar/g toggles that off.
 opt.gdefault = true
 opt.tabstop = 4
 opt.shiftwidth = 4
 opt.wrap = false
 
+-- Global keymaps
 local map = vim.keymap.set
 map("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open diagnostic location list" })
 map("n", "<Esc>", "<cmd>nohlsearch<CR>")
+-- Switch to the alternate buffer.
 map("n", "<leader><leader>", "<C-^>")
 map({ "n", "v" }, "<leader>y", '"*y')
 map("n", "<leader>cfp", function()
@@ -42,12 +49,14 @@ vim.api.nvim_create_autocmd("BufReadPost", {
   end,
 })
 
+-- Telescope: file pickers and search
 local function setup_telescope()
   local telescope = require("telescope")
   local dropdown = require("telescope.themes").get_dropdown
   telescope.setup({
     extensions = { ["ui-select"] = dropdown() },
   })
+  -- The native sorter is optional on machines without make.
   pcall(telescope.load_extension, "fzf")
   telescope.load_extension("ui-select")
 
@@ -93,6 +102,7 @@ local function setup_telescope()
   end, { desc = "[E]dit [D]otfiles" })
 end
 
+-- LSP: buffer-local shortcuts and diagnostics
 local function setup_lsp()
   vim.api.nvim_create_autocmd("LspAttach", {
     group = vim.api.nvim_create_augroup("lsp-attach", { clear = true }),
@@ -101,12 +111,14 @@ local function setup_lsp()
       local function bind(keys, func, desc)
         map("n", keys, func, { buffer = event.buf, desc = "LSP: " .. desc })
       end
+      -- Use Telescope for navigation so multiple matches open in a picker.
       bind("gd", builtin.lsp_definitions, "[G]oto [D]efinition")
       bind("gr", builtin.lsp_references, "[G]oto [R]eferences")
       bind("gI", builtin.lsp_implementations, "[G]oto [I]mplementation")
       bind("<leader>ds", builtin.lsp_document_symbols, "[D]ocument [S]ymbols")
       bind("<leader>ws", builtin.lsp_dynamic_workspace_symbols, "[W]orkspace [S]ymbols")
       bind("<leader>D", builtin.lsp_type_definitions, "Type [D]efinition")
+      -- LSP actions
       bind("<leader>rn", vim.lsp.buf.rename, "[R]e[n]ame")
       bind("<leader>ca", vim.lsp.buf.code_action, "[C]ode [A]ction")
       bind("gD", vim.lsp.buf.declaration, "[G]oto [D]eclaration")
@@ -131,10 +143,12 @@ local function setup_lsp()
     virtual_text = { source = "if_many", spacing = 2 },
   })
 
+  -- Install servers manually with :Mason; mason-lspconfig enables them automatically.
   require("mason-lspconfig").setup()
 end
 
 -- Telescope can open deno: URIs without going through denols' definition handler.
+-- https://github.com/neovim/neovim/issues/30908#issuecomment-2583300661
 vim.api.nvim_create_autocmd("BufReadCmd", {
   pattern = "deno:/*",
   callback = function(event)
@@ -159,6 +173,7 @@ vim.api.nvim_create_autocmd("BufReadCmd", {
   end,
 })
 
+-- Tree-sitter: parser installation, highlighting and indentation
 local function setup_treesitter()
   require("nvim-treesitter").install {
     'typescript', 'python', 'bash', 'c', 'diff', 'html', 'lua', 'luadoc',
@@ -175,6 +190,7 @@ local function setup_treesitter()
   })
 end
 
+-- Bootstrap lazy.nvim
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not vim.uv.fs_stat(lazypath) then
   local repo = "https://github.com/folke/lazy.nvim.git"
@@ -183,8 +199,11 @@ if not vim.uv.fs_stat(lazypath) then
 end
 opt.rtp:prepend(lazypath)
 
+-- Plugins
 require("lazy").setup({
+  -- Add, change or delete surrounding pairs.
   "tpope/vim-surround",
+  -- Infer indentation from the file instead of always using four spaces.
   "tpope/vim-sleuth",
   "nvim-tree/nvim-web-devicons",
   {
@@ -206,6 +225,7 @@ require("lazy").setup({
   {
     "folke/lazydev.nvim",
     ft = "lua",
+    -- Load libuv types only when the file mentions vim.uv.
     opts = { library = { { path = "${3rd}/luv/library", words = { "vim%.uv" } } } },
   },
   {
@@ -246,6 +266,7 @@ require("lazy").setup({
     end
   },
   {
+    -- Open the current file or selected lines on GitHub.
     "almo7aya/openingh.nvim",
     keys = {
       { "<leader>gh", ":OpenInGHFile <CR>",      mode = "n" },
@@ -253,11 +274,13 @@ require("lazy").setup({
     }
   },
   {
+    -- Check and update dependencies in Cargo.toml.
     "saecki/crates.nvim",
     tag = "stable",
     opts = {},
   },
   {
+    -- Edit directory listings like ordinary buffers.
     "stevearc/oil.nvim",
     event = { "VimEnter */*,.*", "BufNew */*,.*" },
     opts = {},
