@@ -77,28 +77,28 @@ local function setup_telescope()
   map("n", "<leader>sg", builtin.live_grep, { desc = "[S]earch by [G]rep" })
   map("n", "<leader>sd", builtin.diagnostics, { desc = "[S]earch [D]iagnostics" })
   map("n", "<leader>sr", builtin.resume, { desc = "[S]earch [R]esume" })
-  map("n", "<leader>s.", builtin.oldfiles, { desc = "[S]earch Recent Files (\".\" for repeat)" })
+  map("n", "<leader>s.", builtin.oldfiles, { desc = '[S]earch Recent Files ("." for repeat)' })
 
   map("n", "<leader>/", function()
-    builtin.current_buffer_fuzzy_find(dropdown {
+    builtin.current_buffer_fuzzy_find(dropdown({
       winblend = 10,
       previewer = false,
-    })
+    }))
   end, { desc = "[/] Fuzzily search in current buffer" })
 
   map("n", "<leader>s/", function()
-    builtin.live_grep {
+    builtin.live_grep({
       grep_open_files = true,
       prompt_title = "Live Grep in Open Files",
-    }
+    })
   end, { desc = "[S]earch [/] in Open Files" })
 
   map("n", "<leader>sn", function()
-    builtin.find_files { cwd = vim.fn.stdpath "config" }
+    builtin.find_files({ cwd = vim.fn.stdpath("config") })
   end, { desc = "[S]earch [N]eovim files" })
 
   map("n", "<leader>ed", function()
-    builtin.git_files { cwd = vim.env.HOME }
+    builtin.git_files({ cwd = vim.env.HOME })
   end, { desc = "[E]dit [D]otfiles" })
 end
 
@@ -133,7 +133,7 @@ local function setup_lsp()
         local filter = { bufnr = event.buf }
         hints.enable(not hints.is_enabled(filter), filter)
       end, "[T]oggle Inlay [H]ints")
-    end
+    end,
   })
 
   vim.diagnostic.config({
@@ -175,10 +175,21 @@ vim.api.nvim_create_autocmd("BufReadCmd", {
 
 -- Tree-sitter: parser installation, highlighting and indentation
 local function setup_treesitter()
-  require("nvim-treesitter").install {
-    'typescript', 'python', 'bash', 'c', 'diff', 'html', 'lua', 'luadoc',
-    'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc',
-  }
+  require("nvim-treesitter").install({
+    "typescript",
+    "python",
+    "bash",
+    "c",
+    "diff",
+    "html",
+    "lua",
+    "luadoc",
+    "markdown",
+    "markdown_inline",
+    "query",
+    "vim",
+    "vimdoc",
+  })
   vim.api.nvim_create_autocmd("FileType", {
     group = vim.api.nvim_create_augroup("treesitter-start", { clear = true }),
     callback = function(event)
@@ -255,23 +266,23 @@ require("lazy").setup({
   },
   {
     "folke/todo-comments.nvim",
-    event = 'VimEnter',
-    dependencies = { 'nvim-lua/plenary.nvim' },
-    opts = { signs = false }
+    event = "VimEnter",
+    dependencies = { "nvim-lua/plenary.nvim" },
+    opts = { signs = false },
   },
   {
     "catppuccin/nvim",
     config = function()
-      vim.cmd.colorscheme "catppuccin"
-    end
+      vim.cmd.colorscheme("catppuccin")
+    end,
   },
   {
     -- Open the current file or selected lines on GitHub.
     "almo7aya/openingh.nvim",
     keys = {
-      { "<leader>gh", ":OpenInGHFile <CR>",      mode = "n" },
-      { "<leader>gh", ":OpenInGHFileLines <CR>", mode = "v" }
-    }
+      { "<leader>gh", ":OpenInGHFile <CR>", mode = "n" },
+      { "<leader>gh", ":OpenInGHFileLines <CR>", mode = "v" },
+    },
   },
   {
     -- Check and update dependencies in Cargo.toml.
@@ -284,7 +295,7 @@ require("lazy").setup({
     "stevearc/oil.nvim",
     event = { "VimEnter */*,.*", "BufNew */*,.*" },
     opts = {},
-    keys = { { "-", ":Oil<CR>" } }
+    keys = { { "-", ":Oil<CR>" } },
   },
   {
     "manzt/gfm.nvim",
