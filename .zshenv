@@ -9,8 +9,7 @@
 
 # Append to inherited paths so child shells respect active virtualenvs.
 typeset -U path PATH
-export PNPM_HOME=~/Library/pnpm
-_user_bins=(~/.local/bin ~/.pixi/bin $PNPM_HOME/bin ~/.deno/bin)
+_user_bins=(~/.local/bin ~/.pixi/bin ~/.deno/bin)
 path+=($_user_bins ~/.cargo/bin ~/.bun/bin ~/.atuin/bin(N))
 
 # Bob uses different data directories across machines.
